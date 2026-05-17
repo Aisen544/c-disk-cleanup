@@ -1,0 +1,39 @@
+============================================================
+ Admin-Required C Drive Cleanup
+ Run these commands in an ADMINISTRATOR terminal (Win+X -> Terminal Admin)
+============================================================
+
+1. DISM COMPONENT CLEANUP (frees 5-10 GB from WinSxS)
+   -------------------------------------------
+   Dism /online /Cleanup-Image /StartComponentCleanup /ResetBase
+
+   What it does: Removes old Windows component versions.
+   Risk: None. Microsoft's official tool. Only effect: can't uninstall old Windows updates.
+
+2. WINDOWS DISK CLEANUP
+   -------------------------------------------
+   cleanmgr
+   -> Click "Clean up system files" (bottom left)
+   -> Select ALL items
+   -> Click OK
+
+3. REDUCE PAGEFILE (frees ~5 GB, only if RAM >= 16 GB)
+   -------------------------------------------
+   Win+X -> System -> Advanced System Settings
+   -> Advanced tab -> Performance Settings
+   -> Advanced -> Virtual Memory -> Change
+   -> Uncheck "Automatically manage paging file size for all drives"
+   -> Select C: drive -> Custom size
+      Initial: 2048
+      Maximum:  4096
+   -> Set -> OK -> RESTART PC
+
+4. REMOVE RECOVERY PARTITION (frees ~2.7 GB)
+   -------------------------------------------
+   reagentc /disable
+   Then delete C:\Recovery folder manually.
+   WARNING: You will NOT be able to "Reset this PC" without installation media.
+
+5. DISABLE HIBERNATION (frees hiberfil.sys, if you don't use hibernation)
+   -------------------------------------------
+   powercfg /h off
